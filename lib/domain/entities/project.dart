@@ -7,7 +7,7 @@ class Project{
   final String fullDescription;
   final String? date;
   final String? deadline;
-  final List<int>? workingTeamIds;
+  final List<int> workingTeamIds;
   final User customer;
   final List<User>? teamMembers;
   final String status;
@@ -21,11 +21,11 @@ class Project{
     required this.fullDescription,
     required this.customer,
     required this.status,
+    required this.workingTeamIds,
     this.teamMembers,
     this.shortDescription,
     this.date,
     this.deadline,
-    this.workingTeamIds,
     this.progress,
     this.year,
     this.semester,

@@ -8,7 +8,7 @@ class ProjectModel extends Project {
     required super.fullDescription,
     required super.customer,
     required super.status,
-    super.workingTeamIds,
+    required super.workingTeamIds,
     super.shortDescription,
     super.date,
     super.deadline,
@@ -25,9 +25,10 @@ class ProjectModel extends Project {
       fullDescription: json['full_description'],
       status: json['status'],
       customer: UserModel.fromJson(json['customer']).toEntity(),
-      workingTeamIds: json['working_team_ids'] != null
-          ? List<int>.from(json['working_team_ids'])
-          : null,
+      workingTeamIds: (json['working_team_ids'] as List<dynamic>?)
+          ?.map((e) => e as int)
+          .toList() ??
+          [],
       shortDescription: json['short_description'],
       date: json['date'],
       deadline: json['deadline'],
@@ -53,4 +54,31 @@ class ProjectModel extends Project {
       'semester': semester,
     };
   }
+
+  factory ProjectModel.fromEntity(Project entity) {
+    return ProjectModel(
+      id: entity.id,
+      title: entity.title,
+      workingTeamIds: entity.workingTeamIds,
+      fullDescription: entity.fullDescription,
+      customer: UserModel.fromEntity(entity.customer),
+      status: entity.status,
+      shortDescription: entity.shortDescription,
+      date: entity.date,
+      deadline: entity.deadline,
+    );
+  }
+
+  Project toEntity() {
+    return Project(
+      id: id,
+      title: title,
+      workingTeamIds: workingTeamIds,
+      fullDescription: fullDescription,
+      customer: UserModel.fromEntity(customer),
+      status: status,
+      shortDescription: shortDescription,
+    );
+  }
+
 }

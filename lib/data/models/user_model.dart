@@ -44,6 +44,20 @@ class UserModel extends User {
     };
   }
 
+  factory UserModel.fromEntity(User entity) {
+    return UserModel(
+      id: entity.id,
+      firstName: entity.firstName,
+      lastName: entity.lastName,
+      password: entity.password,
+      role: entity.role,
+      middleName: entity.middleName,
+      email: entity.email,
+      phoneNumber: entity.phoneNumber,
+      projectRole: entity.projectRole,
+    );
+  }
+
   User toEntity() {
     return User(
       id: id,
